@@ -52,9 +52,61 @@ bool isAnagram2(std::string s, std::string t)
 }
 
 
+
+// Problem - Given two strings s and t, return true if t is an anagram of s, and false otherwise. An anagram is a word or phrase formed by rearranging
+//           the letters of a different word or phrase, using all the original letters exactly once.
+
+// Example -
+// 1. INPUT: s = "anagram", t = "nagaram" | OUTPUT: true
+// 2. INPUT: s = "rat", t = "car" | OUTPUT: false
+
+// Questions -
+// 1. Is the string only limited to certain char? Like alphanumeric ect
+
+// Solutions -
+// 1. Check every combination | O(n^2) | O(n)
+// 2. Sort then check each one | O(n log n) | O(1)
+// 2. freq counter | T(n) = O(n) | O(n)
+// 3. freq counter w/ vector | T(n) | O(1)
+
+// Optimal Solution -
+// 3. freq counter w/ vector | T(n) | O(1)
+
+
+bool isAnagramOptimal(std::string s, std::string t)
+{
+    std::vector<int> freq_counter(26, 0);
+
+    // save frequency
+    for (auto const& c : s)
+    {
+        freq_counter[c - 'a']++;
+    }
+
+    for (auto const& c : t)
+    {
+        int index = c - 'a';
+        if (freq_counter[index] <= 0) return false;
+        freq_counter[index]--;
+    }
+
+    for (int i = 0; i < 26; i++)
+    {
+        if (freq_counter[i] > 0) return false;
+    }
+
+    return true;
+}
+
+
+
+
+
+
+
 int main()
 {
-    bool yes = isAnagram2("aa", "a");
+    bool yes = isAnagramOptimal("anagram", "nagaram");
     if(yes)
     {
         std::cout << "True\n";

@@ -131,10 +131,65 @@ std::vector<std::vector<std::string>> groupAnagram3(std::vector<std::string>& st
 }
 
 
+// Problem - Given an array of strings strs, group the anagrams together. You can return the answer in any order.
+//           An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, using all the original letters exactly once.
+
+// Examples
+// 1. INPUT: strs = ["eat","tea","tan","ate","nat","bat"] | OUTPUT: [["bat"],["nat","tan"],["ate","eat","tea"]]
+// 2. INPUT: strs = [""] | OUTPUT: [[""]]
+
+// Questions
+// 1. Try each combination | O(n^2) | O(1)
+// 2.
+
+// Solutions
+// 1. Try each combination | O(n^2) | O(1)
+// 2. Save index of non-anagrams | O(n^2) | O(1)
+
+// Optimal Solution
+
+
+// T(n * m) - n - avg char count | m - number of strings
+// S(m)
+std::vector<std::vector<std::string>> groupAnagramsOptimal(std::vector<std::string>& strs)
+{
+    std::unordered_map<std::string, std::vector<std::string>> res;
+
+    for (const auto& s : strs)
+    {
+        std::vector<int> freq_count(26, 0);
+        for (const auto& c : s)
+        {
+            freq_count[c - 'a']++;
+        }
+
+        std::string key = std::to_string(freq_count[0]);
+        for (int i = 1; i < 26; i++)
+        {
+            key += ", " + std::to_string(freq_count[i]);
+        }
+
+        res[key].push_back(s);
+    }
+
+    std::vector<std::vector<std::string>> result;
+    for (const auto& [key, value] : res)
+    {
+        result.push_back(value);
+    }
+    return result;
+}
+
+
+
+
+
+
+
 int main()
 {
     std::vector<std::string> input = {"bdddddddddd","bbbbbbbbbbc"};
-    std::vector<std::vector<std::string>> result = groupAnagram3(input);
+    std::vector<std::vector<std::string>> result = groupAnagramsOptimal(input);
 
     for(int i = 0; i < result.size(); i++)
     {
