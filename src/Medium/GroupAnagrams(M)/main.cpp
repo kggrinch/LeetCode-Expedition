@@ -182,10 +182,6 @@ std::vector<std::vector<std::string>> groupAnagramsOptimal(std::vector<std::stri
 
 
 
-
-
-
-
 int main()
 {
     std::vector<std::string> input = {"bdddddddddd","bbbbbbbbbbc"};
